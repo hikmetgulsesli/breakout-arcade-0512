@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Breakout Arcade - Next Piece</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#ffd6a3",
+                      "on-primary-container": "#005763",
+                      "on-primary": "#00363e",
+                      "on-surface": "#dde4e5",
+                      "outline": "#859397",
+                      "on-tertiary-fixed": "#2a1800",
+                      "surface-container": "#1a2122",
+                      "on-background": "#dde4e5",
+                      "on-error": "#690005",
+                      "inverse-surface": "#dde4e5",
+                      "primary-fixed": "#a2eeff",
+                      "secondary": "#c4c7c9",
+                      "surface-container-high": "#242b2d",
+                      "secondary-fixed": "#e0e3e5",
+                      "tertiary-fixed": "#ffddb5",
+                      "inverse-on-surface": "#2b3233",
+                      "surface-variant": "#2f3638",
+                      "surface-container-lowest": "#090f11",
+                      "outline-variant": "#3c494c",
+                      "on-tertiary-container": "#6e4600",
+                      "surface": "#0e1416",
+                      "primary-fixed-dim": "#2fd9f4",
+                      "on-tertiary-fixed-variant": "#643f00",
+                      "on-primary-fixed-variant": "#004e5a",
+                      "secondary-container": "#464a4b",
+                      "on-secondary-fixed-variant": "#444749",
+                      "tertiary-fixed-dim": "#ffb957",
+                      "primary-container": "#22d3ee",
+                      "primary": "#8aebff",
+                      "error-container": "#93000a",
+                      "surface-tint": "#2fd9f4",
+                      "inverse-primary": "#006877",
+                      "surface-container-highest": "#2f3638",
+                      "background": "#0e1416",
+                      "on-secondary-container": "#b6b9bb",
+                      "on-surface-variant": "#bbc9cd",
+                      "on-tertiary": "#462b00",
+                      "on-primary-fixed": "#001f25",
+                      "surface-bright": "#343a3c",
+                      "surface-container-low": "#161d1e",
+                      "surface-dim": "#0e1416",
+                      "error": "#ffb4ab",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#c4c7c9",
+                      "on-secondary": "#2d3133",
+                      "tertiary-container": "#ffb13b",
+                      "on-secondary-fixed": "#191c1e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "panel-width": "240px",
+                      "touch-target": "44px",
+                      "gutter": "16px",
+                      "board-width-desktop": "600px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "display-xl": ["Space Grotesk"],
+                      "button-text": ["Space Grotesk"],
+                      "body-md": ["Inter"],
+                      "heading-lg": ["Space Grotesk"],
+                      "status-label": ["JetBrains Mono"],
+                      "body-sm": ["Inter"],
+                      "heading-md": ["Space Grotesk"]
+              },
+              "fontSize": {
+                      "display-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "button-text": ["16px", { "lineHeight": "1", "fontWeight": "700" }],
+                      "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                      "heading-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                      "status-label": ["14px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                      "body-sm": ["14px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                      "heading-md": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Base brick style for the "beveled" look without shadows */
+        .game-brick {
+            position: relative;
+        }
+        .game-brick::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-top: 2px solid rgba(255, 255, 255, 0.25);
+            border-left: 2px solid rgba(255, 255, 255, 0.25);
+            border-bottom: 2px solid rgba(0, 0, 0, 0.3);
+            border-right: 2px solid rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 border-b border-outline-variant bg-surface-container-low flat no shadows md:hidden">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary">sports_esports</span>
+<h1 class="font-display-xl text-display-xl font-bold tracking-tighter text-primary dark:text-primary text-[24px]">BREAKOUT ARCADE</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-primary-container hover:text-on-primary-container transition-colors p-2 rounded text-on-surface-variant flex items-center justify-center min-w-[44px] min-h-[44px]">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="hover:bg-primary-container hover:text-on-primary-container transition-colors p-2 rounded text-on-surface-variant flex items-center justify-center min-w-[44px] min-h-[44px]">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col pt-20 pb-8 z-40 bg-surface-container dark:bg-surface-container fixed h-full w-panel-width left-0 border-r border-outline-variant flat no shadows justify-between">
+<div>
+<div class="px-6 mb-8">
+<h2 class="font-display-xl text-display-xl text-primary text-[28px] tracking-tight leading-none mb-1">PLAYER_01</h2>
+<p class="font-status-label text-status-label text-on-surface-variant uppercase">RANK: ELITE</p>
+</div>
+<ul class="flex flex-col gap-1 w-full">
+<!-- DASHBOARD (Active) -->
+<li>
+<a class="flex items-center gap-3 border-l-4 border-primary bg-surface-container-highest text-primary font-bold px-4 py-3 min-h-[44px] w-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">DASHBOARD</span>
+</a>
+</li>
+<!-- SCOREBOARD -->
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 opacity-80 hover:bg-surface-variant hover:text-on-surface transition-all min-h-[44px] w-full" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">SCOREBOARD</span>
+</a>
+</li>
+<!-- POWER-UPS -->
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 opacity-80 hover:bg-surface-variant hover:text-on-surface transition-all min-h-[44px] w-full" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">POWER-UPS</span>
+</a>
+</li>
+<!-- SETTINGS -->
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 opacity-80 hover:bg-surface-variant hover:text-on-surface transition-all min-h-[44px] w-full" href="#">
+<span class="material-symbols-outlined">tune</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">SETTINGS</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="px-4">
+<button class="w-full bg-error text-on-error-container font-button-text text-button-text py-3 flex items-center justify-center min-h-[44px] hover:brightness-110 transition-all border-b-2 border-error-container uppercase tracking-wider">
+                QUIT GAME
+            </button>
+</div>
+</nav>
+<!-- Main Game Canvas -->
+<main class="flex-1 flex justify-center items-stretch pt-20 pb-20 md:pt-8 md:pb-8 md:ml-panel-width px-margin-mobile md:px-margin-desktop gap-gutter h-screen">
+<!-- Center Game Board Container -->
+<section class="flex-1 max-w-board-width-desktop bg-surface-container-lowest border-2 border-outline-variant relative flex flex-col items-center justify-center shadow-[inset_0_0_40px_rgba(0,0,0,0.8)]">
+<!-- Simulated Game Grid Background -->
+<div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(to right, #3c494c 1px, transparent 1px), linear-gradient(to bottom, #3c494c 1px, transparent 1px); background-size: 30px 30px;"></div>
+<p class="text-outline font-status-label text-status-label uppercase tracking-widest opacity-50 z-10">[GAMEPLAY AREA]</p>
+</section>
+<!-- Right Status Panels -->
+<aside class="hidden lg:flex flex-col w-[200px] gap-gutter">
+<!-- NEXT PIECE PREVIEW COMPONENT -->
+<div class="bg-surface-container border border-outline-variant p-4 flex flex-col gap-4">
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<h2 class="font-status-label text-status-label text-on-surface-variant uppercase tracking-widest">NEXT</h2>
+</div>
+<!-- 4x4 Grid for piece preview -->
+<div class="bg-background border border-outline-variant p-3 self-center shadow-[inset_0_4px_12px_rgba(0,0,0,0.5)]">
+<div class="grid grid-cols-4 grid-rows-4 gap-[2px] w-[96px] h-[96px]">
+<!-- Row 1 -->
+<div></div><div></div><div></div><div></div>
+<!-- Row 2 -->
+<div class="game-brick bg-primary-container"></div>
+<div class="game-brick bg-primary-container"></div>
+<div class="game-brick bg-primary-container"></div>
+<div></div>
+<!-- Row 3 -->
+<div></div>
+<div class="game-brick bg-primary-container"></div>
+<div></div>
+<div></div>
+<!-- Row 4 -->
+<div></div><div></div><div></div><div></div>
+</div>
+</div>
+</div>
+<!-- Additional Status Panel (Score Context) -->
+<div class="bg-surface-container border border-outline-variant p-4 flex flex-col gap-1">
+<h2 class="font-status-label text-status-label text-on-surface-variant uppercase tracking-widest">SCORE</h2>
+<div class="font-heading-lg text-heading-lg text-on-surface text-right tracking-tighter">042,910</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-4 flex flex-col gap-1 mt-auto">
+<h2 class="font-status-label text-status-label text-on-surface-variant uppercase tracking-widest">LEVEL</h2>
+<div class="font-heading-lg text-heading-lg text-tertiary-container text-right tracking-tighter">09</div>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 w-full md:hidden flex justify-around items-center z-50 bg-background/95 backdrop-blur-sm border-t border-outline-variant flat no shadows h-16">
+<!-- PLAY (Active) -->
+<a class="flex flex-col items-center justify-center text-primary border-t-2 border-primary pt-2 pb-safe w-full h-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span class="font-status-label text-status-label uppercase text-[10px] mt-1">PLAY</span>
+</a>
+<!-- STATS -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 pb-safe w-full h-full hover:text-primary brightness-125" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-status-label text-status-label uppercase text-[10px] mt-1">STATS</span>
+</a>
+<!-- STORE -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 pb-safe w-full h-full hover:text-primary brightness-125" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-status-label text-status-label uppercase text-[10px] mt-1">STORE</span>
+</a>
+<!-- MENU -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 pb-safe w-full h-full hover:text-primary brightness-125" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-status-label text-status-label uppercase text-[10px] mt-1">MENU</span>
+</a>
+</nav>
+</body></html>

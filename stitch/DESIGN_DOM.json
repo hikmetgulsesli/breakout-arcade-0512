@@ -1,0 +1,2321 @@
+{
+  "generatedAt": "2026-05-12T08:35:25.631Z",
+  "screenCount": 7,
+  "screens": {
+    "186958f76a934890b1d8f925832c1008": {
+      "screenId": "186958f76a934890b1d8f925832c1008",
+      "materialSymbolsRequired": true,
+      "sections": [],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "RESUME",
+          "classes": [
+            "arcade-btn-primary",
+            "h-touch-target",
+            "w-full",
+            "flex",
+            "items-center",
+            "justify-center",
+            "font-button-text",
+            "text-button-text",
+            "uppercase"
+          ],
+          "icon": "play_arrow",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "RESTART",
+          "classes": [
+            "arcade-btn-secondary",
+            "h-touch-target",
+            "w-full",
+            "flex",
+            "items-center",
+            "justify-center",
+            "font-button-text",
+            "text-button-text",
+            "uppercase"
+          ],
+          "icon": "refresh",
+          "action": "reset",
+          "expectedBehavior": "reset visible value/state, with confirmation if destructive"
+        },
+        {
+          "kind": "button",
+          "label": "MAIN MENU",
+          "classes": [
+            "arcade-btn-secondary",
+            "h-touch-target",
+            "w-full",
+            "flex",
+            "items-center",
+            "justify-center",
+            "font-button-text",
+            "text-button-text",
+            "uppercase",
+            "mt-4"
+          ],
+          "icon": "home",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/",
+          "expectedRoute": "/",
+          "routeInferred": true
+        }
+      ],
+      "inputs": [],
+      "navLinks": [],
+      "cards": [],
+      "icons": [
+        "bolt",
+        "shield",
+        "play_arrow",
+        "refresh",
+        "home"
+      ],
+      "images": [],
+      "cssVars": {},
+      "colorPalette": {},
+      "fonts": [
+        "Space Grotesk",
+        "Inter",
+        "JetBrains Mono",
+        "Material Symbols Outlined"
+      ],
+      "layoutHints": {
+        "gridCols": 10,
+        "flexDirection": "col",
+        "gap": "1"
+      },
+      "behaviorContract": [
+        {
+          "kind": "button",
+          "label": "RESUME",
+          "icon": "play_arrow",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "RESTART",
+          "icon": "refresh",
+          "action": "reset",
+          "expectedBehavior": "reset visible value/state, with confirmation if destructive"
+        },
+        {
+          "kind": "button",
+          "label": "MAIN MENU",
+          "icon": "home",
+          "action": "navigate",
+          "route": "/",
+          "expectedBehavior": "navigate:/"
+        }
+      ],
+      "tabBar": [],
+      "title": "Pause Overlay"
+    },
+    "282478e28fcc4c459f610f24a5b69c73": {
+      "screenId": "282478e28fcc4c459f610f24a5b69c73",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "main",
+          "layout": "flex-row",
+          "classes": [
+            "flex-grow",
+            "flex",
+            "items-center",
+            "justify-center",
+            "p-margin-mobile",
+            "md:p-margin-desktop",
+            "z-10",
+            "relative"
+          ],
+          "childCount": 10
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "PLAY AGAIN",
+          "classes": [
+            "focus-ring",
+            "w-full",
+            "h-[60px]",
+            "bg-primary",
+            "text-on-primary",
+            "font-button-text",
+            "text-button-text",
+            "uppercase",
+            "tracking-widest",
+            "primary-shadow",
+            "hover:brightness-125",
+            "transition-all",
+            "active:translate-y-1",
+            "active:primary-shadow-none",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-2"
+          ],
+          "icon": "replay",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "MAIN",
+          "classes": [
+            "focus-ring",
+            "w-full",
+            "h-[60px]",
+            "bg-transparent",
+            "border-2",
+            "border-outline",
+            "text-on-surface",
+            "font-button-text",
+            "text-button-text",
+            "uppercase",
+            "tracking-widest",
+            "hover:bg-surface-variant",
+            "transition-all",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-2"
+          ],
+          "icon": "menu",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "inputs": [],
+      "navLinks": [],
+      "cards": [],
+      "icons": [
+        "skull",
+        "replay",
+        "menu"
+      ],
+      "images": [],
+      "cssVars": {},
+      "colorPalette": {},
+      "fonts": [
+        "JetBrains Mono",
+        "Space Grotesk",
+        "Inter",
+        "Material Symbols Outlined"
+      ],
+      "layoutHints": {
+        "gridCols": 1,
+        "flexDirection": "col",
+        "gap": "4"
+      },
+      "behaviorContract": [
+        {
+          "kind": "button",
+          "label": "PLAY AGAIN",
+          "icon": "replay",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "MAIN",
+          "icon": "menu",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "tabBar": [],
+      "title": "Game Over"
+    },
+    "502f083e6c25494085c0ac953f35411b": {
+      "screenId": "502f083e6c25494085c0ac953f35411b",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "header",
+          "layout": "flex-row",
+          "classes": [
+            "fixed",
+            "top-0",
+            "w-full",
+            "z-50",
+            "flex",
+            "justify-between",
+            "items-center",
+            "px-margin-mobile",
+            "md:px-margin-desktop",
+            "h-16"
+          ],
+          "childCount": 2
+        },
+        {
+          "tag": "nav",
+          "layout": "flex-col",
+          "classes": [
+            "hidden",
+            "md:flex",
+            "flex-col",
+            "pt-20",
+            "pb-8",
+            "z-40",
+            "bg-surface-container",
+            "dark:bg-surface-container",
+            "border-r",
+            "border-outline-variant"
+          ],
+          "childCount": 8
+        },
+        {
+          "tag": "main",
+          "layout": "flex-col",
+          "classes": [
+            "flex-1",
+            "mt-16",
+            "md:ml-panel-width",
+            "p-margin-mobile",
+            "md:p-margin-desktop",
+            "flex",
+            "flex-col",
+            "items-center",
+            "justify-center",
+            "min-h-[calc(100vh-64px)]"
+          ],
+          "childCount": 228
+        },
+        {
+          "tag": "nav",
+          "layout": "flex-row",
+          "classes": [
+            "fixed",
+            "bottom-0",
+            "w-full",
+            "md:hidden",
+            "flex",
+            "justify-around",
+            "items-center",
+            "z-50",
+            "bg-background/95",
+            "backdrop-blur-sm"
+          ],
+          "childCount": 0
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "Settings",
+          "classes": [
+            "focus-ring",
+            "hover:bg-primary-container",
+            "hover:text-on-primary-container",
+            "transition-colors",
+            "p-2",
+            "rounded"
+          ],
+          "icon": "settings",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/settings",
+          "expectedRoute": "/settings",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "Help",
+          "classes": [
+            "focus-ring",
+            "hover:bg-primary-container",
+            "hover:text-on-primary-container",
+            "transition-colors",
+            "p-2",
+            "rounded"
+          ],
+          "icon": "help",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/help",
+          "expectedRoute": "/help",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "QUIT GAME",
+          "classes": [
+            "w-full",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-2",
+            "bg-[#F43F5E]",
+            "text-[#F8FAFC]",
+            "h-[44px]",
+            "font-button-text",
+            "text-button-text",
+            "focus-ring",
+            "hover:brightness-110",
+            "transition-all"
+          ],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "START",
+          "classes": [
+            "w-full",
+            "h-[44px]",
+            "bg-[#22D3EE]",
+            "text-[#000000]",
+            "font-button-text",
+            "text-button-text",
+            "hover:brightness-110",
+            "transition-all",
+            "focus-ring",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-2"
+          ],
+          "icon": "play_arrow",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#",
+          "expectedRoute": "#"
+        },
+        {
+          "kind": "button",
+          "label": "pause",
+          "classes": [
+            "w-full",
+            "h-[44px]",
+            "bg-transparent",
+            "border-2",
+            "border-[#F8FAFC]",
+            "text-[#F8FAFC]",
+            "font-button-text",
+            "text-button-text",
+            "hover:bg-surface-variant",
+            "transition-all",
+            "focus-ring",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-2"
+          ],
+          "icon": "pause",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "RESTART",
+          "classes": [
+            "w-full",
+            "h-[44px]",
+            "bg-transparent",
+            "border-2",
+            "border-[#F8FAFC]",
+            "text-[#F8FAFC]",
+            "font-button-text",
+            "text-button-text",
+            "hover:bg-surface-variant",
+            "transition-all",
+            "focus-ring",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-2"
+          ],
+          "icon": "refresh",
+          "action": "reset",
+          "expectedBehavior": "reset visible value/state, with confirmation if destructive"
+        },
+        {
+          "kind": "button",
+          "label": "PLAYER_01",
+          "classes": [],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "RANK: ELITE",
+          "classes": [],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "inputs": [],
+      "navLinks": [
+        {
+          "kind": "link",
+          "label": "DASHBOARD",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase"
+          ],
+          "icon": "grid_view",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "SCOREBOARD",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase"
+          ],
+          "icon": "military_tech",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "POWER-UPS",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase"
+          ],
+          "icon": "bolt",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "SETTINGS",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase"
+          ],
+          "icon": "tune",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "PLAY",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-[10px]",
+            "mt-1",
+            "uppercase",
+            "text-primary",
+            "font-display-xl"
+          ],
+          "icon": "play_arrow",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "STATS",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-[10px]",
+            "mt-1",
+            "uppercase"
+          ],
+          "icon": "analytics",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "STORE",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-[10px]",
+            "mt-1",
+            "uppercase"
+          ],
+          "icon": "shopping_bag",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "menu",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-[10px]",
+            "mt-1",
+            "uppercase"
+          ],
+          "icon": "menu",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        }
+      ],
+      "cards": [],
+      "icons": [
+        "sports_esports",
+        "settings",
+        "help",
+        "grid_view",
+        "military_tech",
+        "bolt",
+        "tune",
+        "play_arrow",
+        "pause",
+        "refresh",
+        "analytics",
+        "shopping_bag",
+        "menu"
+      ],
+      "images": [],
+      "cssVars": {},
+      "colorPalette": {},
+      "fonts": [
+        "Material Symbols Outlined",
+        "Inter",
+        "JetBrains Mono",
+        "Space Grotesk"
+      ],
+      "layoutHints": {
+        "gridCols": 3,
+        "flexDirection": "col",
+        "gap": "3"
+      },
+      "behaviorContract": [
+        {
+          "kind": "link",
+          "label": "DASHBOARD",
+          "icon": "grid_view",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "SCOREBOARD",
+          "icon": "military_tech",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "POWER-UPS",
+          "icon": "bolt",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "SETTINGS",
+          "icon": "tune",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "PLAY",
+          "icon": "play_arrow",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "STATS",
+          "icon": "analytics",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "STORE",
+          "icon": "shopping_bag",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "menu",
+          "icon": "menu",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "Settings",
+          "icon": "settings",
+          "action": "navigate",
+          "route": "/settings",
+          "expectedBehavior": "navigate:/settings"
+        },
+        {
+          "kind": "button",
+          "label": "Help",
+          "icon": "help",
+          "action": "navigate",
+          "route": "/help",
+          "expectedBehavior": "navigate:/help"
+        },
+        {
+          "kind": "button",
+          "label": "QUIT GAME",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "START",
+          "icon": "play_arrow",
+          "action": "navigate",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "pause",
+          "icon": "pause",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "RESTART",
+          "icon": "refresh",
+          "action": "reset",
+          "expectedBehavior": "reset visible value/state, with confirmation if destructive"
+        },
+        {
+          "kind": "button",
+          "label": "PLAYER_01",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "RANK: ELITE",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "tabBar": [
+        {
+          "kind": "button",
+          "label": "PLAYER_01",
+          "icon": null,
+          "active": false
+        },
+        {
+          "kind": "button",
+          "label": "RANK: ELITE",
+          "icon": null,
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "DASHBOARD",
+          "icon": "grid_view",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "SCOREBOARD",
+          "icon": "military_tech",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "POWER-UPS",
+          "icon": "bolt",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "SETTINGS",
+          "icon": "tune",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "button",
+          "label": "QUIT GAME",
+          "icon": null,
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "PLAY",
+          "icon": "play_arrow",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "STATS",
+          "icon": "analytics",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "STORE",
+          "icon": "shopping_bag",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "menu",
+          "icon": "menu",
+          "route": "#",
+          "active": true
+        }
+      ],
+      "title": "Game Board"
+    },
+    "a46153a68cb54f55b0296066c41a5bf0": {
+      "screenId": "a46153a68cb54f55b0296066c41a5bf0",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "main",
+          "layout": "flex-col",
+          "classes": [
+            "w-full",
+            "max-w-[800px]",
+            "game-panel",
+            "rounded-lg",
+            "shadow-2xl",
+            "relative",
+            "overflow-hidden",
+            "flex",
+            "flex-col"
+          ],
+          "childCount": 20
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "Close",
+          "classes": [
+            "focus-ring",
+            "w-touch-target",
+            "h-touch-target",
+            "flex",
+            "items-center",
+            "justify-center",
+            "text-on-surface-variant",
+            "hover:text-primary",
+            "transition-colors"
+          ],
+          "icon": "close",
+          "action": "dismiss",
+          "expectedBehavior": "close dialog/panel or return to previous state"
+        },
+        {
+          "kind": "button",
+          "label": "RETURN TO GAME",
+          "classes": [
+            "focus-ring",
+            "bg-transparent",
+            "border-2",
+            "border-on-surface",
+            "text-on-surface",
+            "font-button-text",
+            "text-button-text",
+            "px-8",
+            "h-touch-target",
+            "flex",
+            "items-center",
+            "justify-center",
+            "uppercase",
+            "tracking-widest",
+            "hover:bg-surface-variant",
+            "transition-colors"
+          ],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "inputs": [],
+      "navLinks": [],
+      "cards": [],
+      "icons": [
+        "help",
+        "close",
+        "arrow_left",
+        "arrow_right",
+        "arrow_drop_down",
+        "arrow_drop_up",
+        "circle"
+      ],
+      "images": [],
+      "cssVars": {},
+      "colorPalette": {},
+      "fonts": [
+        "Material Symbols Outlined",
+        "Inter",
+        "JetBrains Mono",
+        "Space Grotesk"
+      ],
+      "layoutHints": {
+        "gridCols": 1,
+        "flexDirection": "col",
+        "gap": "4"
+      },
+      "behaviorContract": [
+        {
+          "kind": "button",
+          "label": "Close",
+          "icon": "close",
+          "action": "dismiss",
+          "expectedBehavior": "close dialog/panel or return to previous state"
+        },
+        {
+          "kind": "button",
+          "label": "RETURN TO GAME",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "tabBar": [],
+      "title": "Controls Help"
+    },
+    "db8e740988c645fe8a4333b50dd5001b": {
+      "screenId": "db8e740988c645fe8a4333b50dd5001b",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "header",
+          "layout": "flex-row",
+          "classes": [
+            "fixed",
+            "top-0",
+            "w-full",
+            "z-50",
+            "flex",
+            "justify-between",
+            "items-center",
+            "px-margin-mobile",
+            "md:px-margin-desktop",
+            "h-16"
+          ],
+          "childCount": 2
+        },
+        {
+          "tag": "nav",
+          "layout": "flex-col",
+          "classes": [
+            "hidden",
+            "md:flex",
+            "flex-col",
+            "pt-20",
+            "pb-8",
+            "z-40",
+            "fixed",
+            "h-full",
+            "w-panel-width",
+            "left-0"
+          ],
+          "childCount": 3
+        },
+        {
+          "tag": "main",
+          "layout": "flex-row",
+          "classes": [
+            "flex-1",
+            "flex",
+            "items-center",
+            "justify-center",
+            "pt-16",
+            "pb-16",
+            "md:pb-0",
+            "md:pl-panel-width",
+            "relative",
+            "z-10"
+          ],
+          "childCount": 9
+        },
+        {
+          "tag": "nav",
+          "layout": "flex-row",
+          "classes": [
+            "fixed",
+            "bottom-0",
+            "w-full",
+            "md:hidden",
+            "flex",
+            "justify-around",
+            "items-center",
+            "z-50",
+            "bg-background/95",
+            "backdrop-blur-sm"
+          ],
+          "childCount": 0
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "settings",
+          "classes": [
+            "w-touch-target",
+            "h-touch-target",
+            "flex",
+            "items-center",
+            "justify-center",
+            "hover:bg-primary-container",
+            "hover:text-on-primary-container",
+            "transition-colors",
+            "text-on-surface-variant",
+            "rounded-none",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-primary-container",
+            "focus:ring-offset-4",
+            "focus:ring-offset-background"
+          ],
+          "icon": "settings",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/settings",
+          "expectedRoute": "/settings",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "help",
+          "classes": [
+            "w-touch-target",
+            "h-touch-target",
+            "flex",
+            "items-center",
+            "justify-center",
+            "hover:bg-primary-container",
+            "hover:text-on-primary-container",
+            "transition-colors",
+            "text-on-surface-variant",
+            "rounded-none",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-primary-container",
+            "focus:ring-offset-4",
+            "focus:ring-offset-background"
+          ],
+          "icon": "help",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/help",
+          "expectedRoute": "/help",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "QUIT GAME",
+          "classes": [
+            "w-full",
+            "h-touch-target",
+            "bg-error",
+            "text-on-error",
+            "font-button-text",
+            "text-button-text",
+            "rounded-none",
+            "hover:brightness-110",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-primary-container",
+            "focus:ring-offset-4",
+            "focus:ring-offset-surface-container",
+            "uppercase"
+          ],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "START GAME",
+          "classes": [
+            "w-full",
+            "h-[60px]",
+            "bg-primary-container",
+            "text-[#000000]",
+            "font-button-text",
+            "text-button-text",
+            "uppercase",
+            "tracking-wider",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-3",
+            "hover:brightness-125",
+            "transition-all",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-[#22D3EE]",
+            "focus:ring-offset-4",
+            "focus:ring-offset-[#111827]",
+            "shadow-[inset_0_0_20px_rgba(255,255,255,0.4)]",
+            "border-none"
+          ],
+          "icon": "play_arrow",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#",
+          "expectedRoute": "#"
+        },
+        {
+          "kind": "button",
+          "label": "RESUME",
+          "classes": [
+            "w-full",
+            "h-[60px]",
+            "bg-transparent",
+            "text-on-surface",
+            "font-button-text",
+            "text-button-text",
+            "uppercase",
+            "tracking-wider",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-3",
+            "border-2",
+            "border-[#dde4e5]",
+            "hover:bg-surface-variant",
+            "hover:text-primary",
+            "transition-all",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-[#22D3EE]",
+            "focus:ring-offset-4",
+            "focus:ring-offset-[#111827]"
+          ],
+          "icon": "refresh",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "SETTINGS",
+          "classes": [
+            "w-full",
+            "h-[60px]",
+            "bg-transparent",
+            "text-on-surface",
+            "font-button-text",
+            "text-button-text",
+            "uppercase",
+            "tracking-wider",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-3",
+            "border-2",
+            "border-[#dde4e5]",
+            "hover:bg-surface-variant",
+            "hover:text-primary",
+            "transition-all",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-[#22D3EE]",
+            "focus:ring-offset-4",
+            "focus:ring-offset-[#111827]"
+          ],
+          "icon": "tune",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#",
+          "expectedRoute": "#"
+        },
+        {
+          "kind": "button",
+          "label": "HOW TO PLAY",
+          "classes": [
+            "w-full",
+            "h-[60px]",
+            "bg-transparent",
+            "text-on-surface",
+            "font-button-text",
+            "text-button-text",
+            "uppercase",
+            "tracking-wider",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-3",
+            "border-2",
+            "border-[#dde4e5]",
+            "hover:bg-surface-variant",
+            "hover:text-primary",
+            "transition-all",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-[#22D3EE]",
+            "focus:ring-offset-4",
+            "focus:ring-offset-[#111827]"
+          ],
+          "icon": "help_center",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "PLAYER_01 RANK: ELITE",
+          "classes": [],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "inputs": [],
+      "navLinks": [
+        {
+          "kind": "link",
+          "label": "DASHBOARD",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase"
+          ],
+          "icon": "grid_view",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "SCOREBOARD",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase"
+          ],
+          "icon": "military_tech",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "POWER-UPS",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase"
+          ],
+          "icon": "bolt",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "SETTINGS",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase"
+          ],
+          "icon": "tune",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "PLAY",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase",
+            "mt-1"
+          ],
+          "icon": "play_arrow",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "STATS",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase",
+            "mt-1"
+          ],
+          "icon": "analytics",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "STORE",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase",
+            "mt-1"
+          ],
+          "icon": "shopping_bag",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "menu",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase",
+            "mt-1"
+          ],
+          "icon": "menu",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        }
+      ],
+      "cards": [],
+      "icons": [
+        "sports_esports",
+        "settings",
+        "help",
+        "grid_view",
+        "military_tech",
+        "bolt",
+        "tune",
+        "play_arrow",
+        "refresh",
+        "help_center",
+        "analytics",
+        "shopping_bag",
+        "menu"
+      ],
+      "images": [],
+      "cssVars": {},
+      "colorPalette": {},
+      "fonts": [
+        "Material Symbols Outlined",
+        "Space Grotesk",
+        "JetBrains Mono",
+        "Inter"
+      ],
+      "layoutHints": {
+        "flexDirection": "col",
+        "gap": "4"
+      },
+      "behaviorContract": [
+        {
+          "kind": "link",
+          "label": "DASHBOARD",
+          "icon": "grid_view",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "SCOREBOARD",
+          "icon": "military_tech",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "POWER-UPS",
+          "icon": "bolt",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "SETTINGS",
+          "icon": "tune",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "PLAY",
+          "icon": "play_arrow",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "STATS",
+          "icon": "analytics",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "STORE",
+          "icon": "shopping_bag",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "menu",
+          "icon": "menu",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "settings",
+          "icon": "settings",
+          "action": "navigate",
+          "route": "/settings",
+          "expectedBehavior": "navigate:/settings"
+        },
+        {
+          "kind": "button",
+          "label": "help",
+          "icon": "help",
+          "action": "navigate",
+          "route": "/help",
+          "expectedBehavior": "navigate:/help"
+        },
+        {
+          "kind": "button",
+          "label": "QUIT GAME",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "START GAME",
+          "icon": "play_arrow",
+          "action": "navigate",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "RESUME",
+          "icon": "refresh",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "SETTINGS",
+          "icon": "tune",
+          "action": "navigate",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "HOW TO PLAY",
+          "icon": "help_center",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "PLAYER_01 RANK: ELITE",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "tabBar": [
+        {
+          "kind": "button",
+          "label": "PLAYER_01 RANK: ELITE",
+          "icon": null,
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "DASHBOARD",
+          "icon": "grid_view",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "SCOREBOARD",
+          "icon": "military_tech",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "POWER-UPS",
+          "icon": "bolt",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "SETTINGS",
+          "icon": "tune",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "button",
+          "label": "QUIT GAME",
+          "icon": null,
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "PLAY",
+          "icon": "play_arrow",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "STATS",
+          "icon": "analytics",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "STORE",
+          "icon": "shopping_bag",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "menu",
+          "icon": "menu",
+          "route": "#",
+          "active": true
+        }
+      ],
+      "title": "Main Menu"
+    },
+    "dd40c838131f4982966ac29c5bcd8ff9": {
+      "screenId": "dd40c838131f4982966ac29c5bcd8ff9",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "header",
+          "layout": "flex-row",
+          "classes": [
+            "fixed",
+            "top-0",
+            "w-full",
+            "z-50",
+            "flex",
+            "justify-between",
+            "items-center",
+            "px-margin-mobile",
+            "md:px-margin-desktop",
+            "h-16"
+          ],
+          "childCount": 2
+        },
+        {
+          "tag": "nav",
+          "layout": "flex-col",
+          "classes": [
+            "hidden",
+            "md:flex",
+            "flex-col",
+            "pt-20",
+            "pb-8",
+            "z-40",
+            "bg-surface-container",
+            "dark:bg-surface-container",
+            "fixed",
+            "h-full"
+          ],
+          "childCount": 7
+        },
+        {
+          "tag": "main",
+          "layout": "flex-row",
+          "classes": [
+            "flex-1",
+            "flex",
+            "justify-center",
+            "items-stretch",
+            "pt-20",
+            "pb-20",
+            "md:pt-8",
+            "md:pb-8",
+            "md:ml-panel-width",
+            "px-margin-mobile"
+          ],
+          "childCount": 26
+        },
+        {
+          "tag": "nav",
+          "layout": "flex-row",
+          "classes": [
+            "fixed",
+            "bottom-0",
+            "w-full",
+            "md:hidden",
+            "flex",
+            "justify-around",
+            "items-center",
+            "z-50",
+            "bg-background/95",
+            "backdrop-blur-sm"
+          ],
+          "childCount": 0
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "settings",
+          "classes": [
+            "hover:bg-primary-container",
+            "hover:text-on-primary-container",
+            "transition-colors",
+            "p-2",
+            "rounded",
+            "text-on-surface-variant",
+            "flex",
+            "items-center",
+            "justify-center",
+            "min-w-[44px]",
+            "min-h-[44px]"
+          ],
+          "icon": "settings",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/settings",
+          "expectedRoute": "/settings",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "help",
+          "classes": [
+            "hover:bg-primary-container",
+            "hover:text-on-primary-container",
+            "transition-colors",
+            "p-2",
+            "rounded",
+            "text-on-surface-variant",
+            "flex",
+            "items-center",
+            "justify-center",
+            "min-w-[44px]",
+            "min-h-[44px]"
+          ],
+          "icon": "help",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/help",
+          "expectedRoute": "/help",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "QUIT GAME",
+          "classes": [
+            "w-full",
+            "bg-error",
+            "text-on-error-container",
+            "font-button-text",
+            "text-button-text",
+            "py-3",
+            "flex",
+            "items-center",
+            "justify-center",
+            "min-h-[44px]",
+            "hover:brightness-110",
+            "transition-all",
+            "border-b-2",
+            "border-error-container",
+            "uppercase",
+            "tracking-wider"
+          ],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "PLAYER_01 RANK: ELITE",
+          "classes": [],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "inputs": [],
+      "navLinks": [
+        {
+          "kind": "link",
+          "label": "DASHBOARD",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase",
+            "tracking-widest"
+          ],
+          "icon": "grid_view",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "SCOREBOARD",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase",
+            "tracking-widest"
+          ],
+          "icon": "military_tech",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "POWER-UPS",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase",
+            "tracking-widest"
+          ],
+          "icon": "bolt",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "SETTINGS",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase",
+            "tracking-widest"
+          ],
+          "icon": "tune",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "PLAY",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase",
+            "text-[10px]",
+            "mt-1"
+          ],
+          "icon": "play_arrow",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "STATS",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase",
+            "text-[10px]",
+            "mt-1"
+          ],
+          "icon": "analytics",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "STORE",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase",
+            "text-[10px]",
+            "mt-1"
+          ],
+          "icon": "shopping_bag",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "menu",
+          "href": "#",
+          "classes": [
+            "font-status-label",
+            "text-status-label",
+            "uppercase",
+            "text-[10px]",
+            "mt-1"
+          ],
+          "icon": "menu",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        }
+      ],
+      "cards": [],
+      "icons": [
+        "sports_esports",
+        "settings",
+        "help",
+        "grid_view",
+        "military_tech",
+        "bolt",
+        "tune",
+        "play_arrow",
+        "analytics",
+        "shopping_bag",
+        "menu"
+      ],
+      "images": [],
+      "cssVars": {},
+      "colorPalette": {},
+      "fonts": [
+        "Material Symbols Outlined",
+        "Space Grotesk",
+        "Inter",
+        "JetBrains Mono"
+      ],
+      "layoutHints": {
+        "gridCols": 4,
+        "flexDirection": "col",
+        "gap": "3"
+      },
+      "behaviorContract": [
+        {
+          "kind": "link",
+          "label": "DASHBOARD",
+          "icon": "grid_view",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "SCOREBOARD",
+          "icon": "military_tech",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "POWER-UPS",
+          "icon": "bolt",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "SETTINGS",
+          "icon": "tune",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "PLAY",
+          "icon": "play_arrow",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "STATS",
+          "icon": "analytics",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "STORE",
+          "icon": "shopping_bag",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "menu",
+          "icon": "menu",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "settings",
+          "icon": "settings",
+          "action": "navigate",
+          "route": "/settings",
+          "expectedBehavior": "navigate:/settings"
+        },
+        {
+          "kind": "button",
+          "label": "help",
+          "icon": "help",
+          "action": "navigate",
+          "route": "/help",
+          "expectedBehavior": "navigate:/help"
+        },
+        {
+          "kind": "button",
+          "label": "QUIT GAME",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "PLAYER_01 RANK: ELITE",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "tabBar": [
+        {
+          "kind": "button",
+          "label": "PLAYER_01 RANK: ELITE",
+          "icon": null,
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "DASHBOARD",
+          "icon": "grid_view",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "SCOREBOARD",
+          "icon": "military_tech",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "POWER-UPS",
+          "icon": "bolt",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "SETTINGS",
+          "icon": "tune",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "button",
+          "label": "QUIT GAME",
+          "icon": null,
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "PLAY",
+          "icon": "play_arrow",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "STATS",
+          "icon": "analytics",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "STORE",
+          "icon": "shopping_bag",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "menu",
+          "icon": "menu",
+          "route": "#",
+          "active": true
+        }
+      ],
+      "title": "Next Piece Preview"
+    },
+    "fca4b9247ad34048aab37a0c295438d4": {
+      "screenId": "fca4b9247ad34048aab37a0c295438d4",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "header",
+          "layout": "flex-row",
+          "classes": [
+            "fixed",
+            "top-0",
+            "w-full",
+            "z-50",
+            "flex",
+            "justify-between",
+            "items-center",
+            "px-margin-mobile",
+            "md:px-margin-desktop",
+            "h-16"
+          ],
+          "childCount": 2
+        },
+        {
+          "tag": "main",
+          "layout": "flex-row",
+          "classes": [
+            "flex-grow",
+            "pt-24",
+            "pb-24",
+            "px-margin-mobile",
+            "md:px-margin-desktop",
+            "flex",
+            "justify-center",
+            "items-start",
+            "overflow-y-auto"
+          ],
+          "childCount": 18
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "settings",
+          "classes": [
+            "text-on-surface-variant",
+            "hover:bg-primary-container",
+            "hover:text-on-primary-container",
+            "transition-colors",
+            "w-touch-target",
+            "h-touch-target",
+            "flex",
+            "items-center",
+            "justify-center",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-primary",
+            "focus:ring-offset-4",
+            "focus:ring-offset-surface-container-low"
+          ],
+          "icon": "settings",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/settings",
+          "expectedRoute": "/settings",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "help",
+          "classes": [
+            "text-on-surface-variant",
+            "hover:bg-primary-container",
+            "hover:text-on-primary-container",
+            "transition-colors",
+            "w-touch-target",
+            "h-touch-target",
+            "flex",
+            "items-center",
+            "justify-center",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-primary",
+            "focus:ring-offset-4",
+            "focus:ring-offset-surface-container-low"
+          ],
+          "icon": "help",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/help",
+          "expectedRoute": "/help",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "Easy",
+          "classes": [
+            "bg-transparent",
+            "border-2",
+            "border-outline-variant",
+            "text-on-surface",
+            "font-button-text",
+            "text-button-text",
+            "py-4",
+            "uppercase",
+            "hover:bg-surface-variant",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-primary",
+            "focus:ring-offset-4",
+            "focus:ring-offset-surface-container",
+            "transition-colors"
+          ],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Medium",
+          "classes": [
+            "bg-primary",
+            "border-2",
+            "border-primary",
+            "text-on-primary",
+            "font-button-text",
+            "text-button-text",
+            "py-4",
+            "uppercase",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-primary",
+            "focus:ring-offset-4",
+            "focus:ring-offset-surface-container",
+            "transition-colors",
+            "shadow-[inset_0_0_8px_rgba(255,255,255,0.3)]"
+          ],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Hard",
+          "classes": [
+            "bg-transparent",
+            "border-2",
+            "border-outline-variant",
+            "text-on-surface",
+            "font-button-text",
+            "text-button-text",
+            "py-4",
+            "uppercase",
+            "hover:bg-surface-variant",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-primary",
+            "focus:ring-offset-4",
+            "focus:ring-offset-surface-container",
+            "transition-colors"
+          ],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Reset Data",
+          "classes": [
+            "bg-error-container",
+            "text-on-error-container",
+            "font-button-text",
+            "text-button-text",
+            "px-6",
+            "py-3",
+            "uppercase",
+            "whitespace-nowrap",
+            "hover:brightness-110",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-primary",
+            "focus:ring-offset-4",
+            "focus:ring-offset-surface-container-highest",
+            "transition-all",
+            "w-full",
+            "md:w-auto"
+          ],
+          "icon": null,
+          "action": "reset",
+          "expectedBehavior": "reset visible value/state, with confirmation if destructive"
+        },
+        {
+          "kind": "button",
+          "label": "& BACK",
+          "classes": [
+            "bg-primary",
+            "text-on-primary",
+            "font-button-text",
+            "text-button-text",
+            "px-8",
+            "py-4",
+            "uppercase",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-2",
+            "hover:brightness-125",
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-primary",
+            "focus:ring-offset-4",
+            "focus:ring-offset-background",
+            "transition-all",
+            "w-full",
+            "md:w-auto",
+            "min-h-[56px]",
+            "shadow-[inset_0_2px_4px_rgba(255,255,255,0.4)]"
+          ],
+          "icon": "save",
+          "action": "form-submit",
+          "expectedBehavior": "validate inputs and submit/apply changes"
+        }
+      ],
+      "inputs": [
+        {
+          "kind": "input",
+          "type": "range",
+          "label": "music-volume",
+          "placeholder": "",
+          "name": "music-volume",
+          "classes": [
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-primary",
+            "focus:ring-offset-4",
+            "focus:ring-offset-surface-container"
+          ],
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "type": "range",
+          "label": "sfx-volume",
+          "placeholder": "",
+          "name": "sfx-volume",
+          "classes": [
+            "focus:outline-none",
+            "focus:ring-2",
+            "focus:ring-primary",
+            "focus:ring-offset-4",
+            "focus:ring-offset-surface-container"
+          ],
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        }
+      ],
+      "navLinks": [],
+      "cards": [],
+      "icons": [
+        "sports_esports",
+        "settings",
+        "help",
+        "volume_up",
+        "tune",
+        "warning",
+        "save"
+      ],
+      "images": [],
+      "cssVars": {},
+      "colorPalette": {},
+      "fonts": [
+        "Material Symbols Outlined",
+        "Space Grotesk",
+        "Inter",
+        "JetBrains Mono"
+      ],
+      "layoutHints": {
+        "gridCols": 1,
+        "flexDirection": "col",
+        "gap": "4"
+      },
+      "behaviorContract": [
+        {
+          "kind": "button",
+          "label": "settings",
+          "icon": "settings",
+          "action": "navigate",
+          "route": "/settings",
+          "expectedBehavior": "navigate:/settings"
+        },
+        {
+          "kind": "button",
+          "label": "help",
+          "icon": "help",
+          "action": "navigate",
+          "route": "/help",
+          "expectedBehavior": "navigate:/help"
+        },
+        {
+          "kind": "button",
+          "label": "Easy",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Medium",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Hard",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Reset Data",
+          "icon": null,
+          "action": "reset",
+          "expectedBehavior": "reset visible value/state, with confirmation if destructive"
+        },
+        {
+          "kind": "button",
+          "label": "& BACK",
+          "icon": "save",
+          "action": "form-submit",
+          "expectedBehavior": "validate inputs and submit/apply changes"
+        },
+        {
+          "kind": "input",
+          "label": "music-volume",
+          "type": "range",
+          "placeholder": "",
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "label": "sfx-volume",
+          "type": "range",
+          "placeholder": "",
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        }
+      ],
+      "tabBar": [],
+      "title": "Game Options"
+    }
+  }
+}

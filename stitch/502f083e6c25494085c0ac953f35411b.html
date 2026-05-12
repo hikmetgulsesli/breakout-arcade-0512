@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Breakout Arcade - Game Board</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#ffd6a3",
+                      "on-primary-container": "#005763",
+                      "on-primary": "#00363e",
+                      "on-surface": "#dde4e5",
+                      "outline": "#859397",
+                      "on-tertiary-fixed": "#2a1800",
+                      "surface-container": "#1a2122",
+                      "on-background": "#dde4e5",
+                      "on-error": "#690005",
+                      "inverse-surface": "#dde4e5",
+                      "primary-fixed": "#a2eeff",
+                      "secondary": "#c4c7c9",
+                      "surface-container-high": "#242b2d",
+                      "secondary-fixed": "#e0e3e5",
+                      "tertiary-fixed": "#ffddb5",
+                      "inverse-on-surface": "#2b3233",
+                      "surface-variant": "#2f3638",
+                      "surface-container-lowest": "#090f11",
+                      "outline-variant": "#3c494c",
+                      "on-tertiary-container": "#6e4600",
+                      "surface": "#0e1416",
+                      "primary-fixed-dim": "#2fd9f4",
+                      "on-tertiary-fixed-variant": "#643f00",
+                      "on-primary-fixed-variant": "#004e5a",
+                      "secondary-container": "#464a4b",
+                      "on-secondary-fixed-variant": "#444749",
+                      "tertiary-fixed-dim": "#ffb957",
+                      "primary-container": "#22d3ee",
+                      "primary": "#8aebff",
+                      "error-container": "#93000a",
+                      "surface-tint": "#2fd9f4",
+                      "inverse-primary": "#006877",
+                      "surface-container-highest": "#2f3638",
+                      "background": "#0e1416",
+                      "on-secondary-container": "#b6b9bb",
+                      "on-surface-variant": "#bbc9cd",
+                      "on-tertiary": "#462b00",
+                      "on-primary-fixed": "#001f25",
+                      "surface-bright": "#343a3c",
+                      "surface-container-low": "#161d1e",
+                      "surface-dim": "#0e1416",
+                      "error": "#ffb4ab",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#c4c7c9",
+                      "on-secondary": "#2d3133",
+                      "tertiary-container": "#ffb13b",
+                      "on-secondary-fixed": "#191c1e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "panel-width": "240px",
+                      "touch-target": "44px",
+                      "gutter": "16px",
+                      "board-width-desktop": "600px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "display-xl": [
+                              "Space Grotesk"
+                      ],
+                      "button-text": [
+                              "Space Grotesk"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "heading-lg": [
+                              "Space Grotesk"
+                      ],
+                      "status-label": [
+                              "JetBrains Mono"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "heading-md": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "display-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "button-text": [
+                              "16px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "heading-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "status-label": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "heading-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body { background-color: #0F172A; } /* Void Deep Navy Level 0 */
+        .panel-bg { background-color: #111827; } /* Near Black Level 1 */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(20, 1fr);
+            gap: 1px;
+            background-color: #334155; /* Grid lines */
+            border: 2px solid #334155;
+            aspect-ratio: 1 / 2;
+            width: 100%;
+            max-width: 400px;
+        }
+        .cell {
+            background-color: #111827;
+        }
+        .tetromino-I { background-color: #22D3EE; box-shadow: inset 1px 1px 0px rgba(255,255,255,0.3); } /* Cyan */
+        .tetromino-J { background-color: #3B82F6; box-shadow: inset 1px 1px 0px rgba(255,255,255,0.3); } /* Blue */
+        .tetromino-L { background-color: #F97316; box-shadow: inset 1px 1px 0px rgba(255,255,255,0.3); } /* Orange */
+        .tetromino-O { background-color: #FACC15; box-shadow: inset 1px 1px 0px rgba(255,255,255,0.3); } /* Yellow */
+        .tetromino-S { background-color: #22C55E; box-shadow: inset 1px 1px 0px rgba(255,255,255,0.3); } /* Green */
+        .tetromino-T { background-color: #A855F7; box-shadow: inset 1px 1px 0px rgba(255,255,255,0.3); } /* Purple */
+        .tetromino-Z { background-color: #EF4444; box-shadow: inset 1px 1px 0px rgba(255,255,255,0.3); } /* Red */
+        
+        .focus-ring:focus {
+            outline: 2px solid #22D3EE;
+            outline-offset: 4px;
+        }
+    </style>
+</head>
+<body class="text-on-background min-h-screen flex flex-col md:flex-row antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-background dark:bg-background border-b border-outline-variant bg-surface-container-low text-primary dark:text-primary">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+<h1 class="font-display-xl text-[24px] font-bold tracking-tighter text-primary dark:text-primary">BREAKOUT ARCADE</h1>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="Settings" class="focus-ring hover:bg-primary-container hover:text-on-primary-container transition-colors p-2 rounded">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button aria-label="Help" class="focus-ring hover:bg-primary-container hover:text-on-primary-container transition-colors p-2 rounded">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col pt-20 pb-8 z-40 bg-surface-container dark:bg-surface-container border-r border-outline-variant fixed h-full w-panel-width left-0 text-primary dark:text-primary">
+<div class="px-6 mb-8">
+<div class="font-heading-md text-heading-md text-on-surface">PLAYER_01</div>
+<div class="font-status-label text-[12px] text-on-surface-variant uppercase mt-1">RANK: ELITE</div>
+</div>
+<ul class="flex flex-col flex-1">
+<li>
+<a class="flex items-center gap-3 w-full border-l-4 border-primary bg-surface-container-highest text-primary font-bold px-4 py-3 hover:bg-surface-variant hover:text-on-surface transition-all focus-ring" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-status-label text-status-label uppercase">DASHBOARD</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 w-full text-on-surface-variant px-4 py-3 opacity-80 border-l-4 border-transparent hover:bg-surface-variant hover:text-on-surface transition-all focus-ring" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-status-label text-status-label uppercase">SCOREBOARD</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 w-full text-on-surface-variant px-4 py-3 opacity-80 border-l-4 border-transparent hover:bg-surface-variant hover:text-on-surface transition-all focus-ring" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-status-label text-status-label uppercase">POWER-UPS</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 w-full text-on-surface-variant px-4 py-3 opacity-80 border-l-4 border-transparent hover:bg-surface-variant hover:text-on-surface transition-all focus-ring" href="#">
+<span class="material-symbols-outlined">tune</span>
+<span class="font-status-label text-status-label uppercase">SETTINGS</span>
+</a>
+</li>
+</ul>
+<div class="px-4 mt-auto">
+<button class="w-full flex items-center justify-center gap-2 bg-[#F43F5E] text-[#F8FAFC] h-[44px] font-button-text text-button-text focus-ring hover:brightness-110 transition-all">
+                QUIT GAME
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-16 md:ml-panel-width p-margin-mobile md:p-margin-desktop flex flex-col items-center justify-center min-h-[calc(100vh-64px)] pb-24 md:pb-margin-desktop">
+<div class="flex flex-col md:flex-row gap-6 items-start justify-center w-full max-w-5xl">
+<!-- Left Status Panel -->
+<div class="w-full md:w-[240px] panel-bg border border-outline-variant p-4 flex flex-col gap-6">
+<!-- Score Card -->
+<div class="flex flex-col gap-1">
+<div class="font-status-label text-[12px] text-on-surface-variant uppercase">SCORE</div>
+<div class="font-display-xl text-heading-lg text-on-surface">045,920</div>
+</div>
+<!-- Level Card -->
+<div class="flex flex-col gap-1">
+<div class="font-status-label text-[12px] text-on-surface-variant uppercase">LEVEL</div>
+<div class="font-display-xl text-heading-lg text-on-surface">12</div>
+</div>
+<!-- Lines Card -->
+<div class="flex flex-col gap-1">
+<div class="font-status-label text-[12px] text-on-surface-variant uppercase">LINES</div>
+<div class="font-display-xl text-heading-lg text-on-surface">144</div>
+</div>
+<!-- Next Piece Preview -->
+<div class="mt-4">
+<div class="font-status-label text-[12px] text-on-surface-variant uppercase mb-2">NEXT</div>
+<div class="bg-surface border border-outline-variant p-4 flex items-center justify-center h-[120px]">
+<!-- Simple visual representation of next piece (T piece) -->
+<div class="grid grid-cols-3 grid-rows-2 gap-[1px] w-[60px]">
+<div class="h-[20px]"></div>
+<div class="h-[20px] tetromino-T"></div>
+<div class="h-[20px]"></div>
+<div class="h-[20px] tetromino-T"></div>
+<div class="h-[20px] tetromino-T"></div>
+<div class="h-[20px] tetromino-T"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Game Board Area -->
+<div class="flex-shrink-0 w-full md:w-auto flex justify-center">
+<div class="game-grid">
+<!-- Row 1 -->
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<!-- Row 2 -->
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<!-- Row 3 -->
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<!-- Row 4 -->
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<!-- Row 5 (Active T Piece) -->
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell tetromino-T"></div><div class="cell tetromino-T"></div><div class="cell tetromino-T"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<!-- Row 6 (Active T Piece) -->
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell tetromino-T"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<!-- Rows 7-14 Empty -->
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<!-- Row 15 -->
+<div class="cell"></div><div class="cell"></div><div class="cell tetromino-I"></div><div class="cell tetromino-I"></div><div class="cell tetromino-I"></div><div class="cell tetromino-I"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+<!-- Row 16 -->
+<div class="cell tetromino-J"></div><div class="cell"></div><div class="cell tetromino-O"></div><div class="cell tetromino-O"></div><div class="cell"></div><div class="cell"></div><div class="cell tetromino-S"></div><div class="cell tetromino-S"></div><div class="cell"></div><div class="cell"></div>
+<!-- Row 17 -->
+<div class="cell tetromino-J"></div><div class="cell tetromino-J"></div><div class="cell tetromino-J"></div><div class="cell tetromino-O"></div><div class="cell tetromino-O"></div><div class="cell"></div><div class="cell"></div><div class="cell tetromino-S"></div><div class="cell tetromino-S"></div><div class="cell"></div>
+<!-- Row 18 -->
+<div class="cell tetromino-L"></div><div class="cell tetromino-L"></div><div class="cell tetromino-L"></div><div class="cell tetromino-Z"></div><div class="cell tetromino-Z"></div><div class="cell"></div><div class="cell"></div><div class="cell tetromino-T"></div><div class="cell"></div><div class="cell"></div>
+<!-- Row 19 -->
+<div class="cell tetromino-L"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell tetromino-Z"></div><div class="cell tetromino-Z"></div><div class="cell tetromino-T"></div><div class="cell tetromino-T"></div><div class="cell tetromino-T"></div><div class="cell tetromino-I"></div>
+<!-- Row 20 -->
+<div class="cell tetromino-O"></div><div class="cell tetromino-O"></div><div class="cell"></div><div class="cell tetromino-S"></div><div class="cell tetromino-S"></div><div class="cell"></div><div class="cell"></div><div class="cell tetromino-J"></div><div class="cell tetromino-J"></div><div class="cell tetromino-J"></div>
+</div>
+</div>
+<!-- Right Controls Panel -->
+<div class="w-full md:w-[240px] panel-bg border border-outline-variant p-4 flex flex-col gap-4">
+<button class="w-full h-[44px] bg-[#22D3EE] text-[#000000] font-button-text text-button-text hover:brightness-110 transition-all focus-ring flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                    START
+                </button>
+<button class="w-full h-[44px] bg-transparent border-2 border-[#F8FAFC] text-[#F8FAFC] font-button-text text-button-text hover:bg-surface-variant transition-all focus-ring flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">pause</span>
+                    PAUSE
+                </button>
+<button class="w-full h-[44px] bg-transparent border-2 border-[#F8FAFC] text-[#F8FAFC] font-button-text text-button-text hover:bg-surface-variant transition-all focus-ring flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">refresh</span>
+                    RESTART
+                </button>
+<div class="mt-8">
+<div class="font-status-label text-[12px] text-on-surface-variant uppercase mb-2">PROGRESS TO LEVEL 13</div>
+<div class="h-[8px] bg-[#334155] w-full">
+<div class="h-full bg-[#22C55E]" style="width: 75%;"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full md:hidden flex justify-around items-center z-50 bg-background/95 backdrop-blur-sm bg-surface-container-highest dark:bg-surface-container-highest text-primary dark:text-primary h-[60px]">
+<a class="flex flex-col items-center justify-center text-primary border-t-2 border-primary pt-2 pb-safe w-full h-full hover:text-primary brightness-125 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span class="font-status-label text-[10px] mt-1 uppercase text-primary font-display-xl">PLAY</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 pb-safe w-full h-full hover:text-primary brightness-125 transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-status-label text-[10px] mt-1 uppercase">STATS</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 pb-safe w-full h-full hover:text-primary brightness-125 transition-all" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-status-label text-[10px] mt-1 uppercase">STORE</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 pb-safe w-full h-full hover:text-primary brightness-125 transition-all" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-status-label text-[10px] mt-1 uppercase">MENU</span>
+</a>
+</nav>
+</body></html>
